@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { supabase, testSupabaseConnection } from "./lib/supabase";
 import {
   Search, Heart, Plus, MessageCircle, UserRound, House, SlidersHorizontal,
   MapPin, ChevronRight, X, Camera, Check, Globe2, Sparkles
@@ -103,7 +104,7 @@ export default function App() {
   const t = copy[lang];
   useEffect(() => {
     const tg = window.Telegram?.WebApp;
-    if (tg) {
+    if (tg) {testSupabaseConnection();
       tg.ready();
       tg.expand();
       tg.setHeaderColor?.("#101010");
