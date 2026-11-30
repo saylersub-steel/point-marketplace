@@ -102,15 +102,22 @@ export default function App() {
   const [newCategory, setNewCategory] = useState<Exclude<Category, "all">>("other");
 
   const t = copy[lang];
-  useEffect(() => {
-    const tg = window.Telegram?.WebApp;
-    if (tg) {testSupabaseConnection();
-      tg.ready();
-      tg.expand();
-      tg.setHeaderColor?.("#101010");
-      tg.setBackgroundColor?.("#101010");
-    }
-  }, []);
+
+useEffect(() => {
+  const tg = window.Telegram?.WebApp;
+
+  console.log("Telegram WebApp:", !!tg);
+  console.log("Telegram initData:", !!tg?.initData);
+  console.log("Telegram user:", tg?.initDataUnsafe?.user?.first_name);
+
+  if (tg) {
+    testSupabaseConnection();
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor?.("#101010");
+    tg.setBackgroundColor?.("#101010");
+  }
+}, []);
 
   const visible = useMemo(() => listings.filter(item => {
     const matchCategory = category === "all" || item.category === category;
